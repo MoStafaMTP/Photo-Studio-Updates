@@ -1,4 +1,4 @@
-name: Import verified 2.1.0 installer
+name: Import verified 2.1.1 installer
 on:
   workflow_dispatch:
     inputs:
@@ -18,15 +18,15 @@ jobs:
         run: |
           echo "::add-mask::$INSTALLER_URL"
           mkdir assets
-          curl --fail --location --retry 3 --silent --show-error "$INSTALLER_URL" -o 'assets/Photo-Studio-Setup-2.1.0-x64.exe'
-          echo '5f112d0d7e9516a6d9345e742f6479e028545c6248d1ff071cc0a18f32fcd7b4  assets/Photo-Studio-Setup-2.1.0-x64.exe' | sha256sum --check
+          curl --fail --location --retry 3 --silent --show-error "$INSTALLER_URL" -o 'assets/Photo-Studio-Setup-2.1.1-x64.exe'
+          echo 'd7db8fc3b7496b4ccca20114ce8426523a468535da47a45ff2b5cbb8b113a2df  assets/Photo-Studio-Setup-2.1.1-x64.exe' | sha256sum --check
       - name: Upload only to the unpublished draft
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          test "$(gh api repos/MoStafaMTP/Photo-Studio-Updates/releases/462653680 --jq '.draft and (.tag_name == "v2.1.0")')" = true
+          test "$(gh api repos/MoStafaMTP/Photo-Studio-Updates/releases/471265861 --jq '.draft and (.tag_name == "v2.1.1")')" = true
           curl --fail --silent --show-error --request POST \
             -H "Authorization: Bearer $GH_TOKEN" -H 'Content-Type: application/octet-stream' \
-            --data-binary '@assets/Photo-Studio-Setup-2.1.0-x64.exe' \
-            'https://uploads.github.com/repos/MoStafaMTP/Photo-Studio-Updates/releases/462653680/assets?name=Photo-Studio-Setup-2.1.0-x64.exe' > asset.json
+            --data-binary '@assets/Photo-Studio-Setup-2.1.1-x64.exe' \
+            'https://uploads.github.com/repos/MoStafaMTP/Photo-Studio-Updates/releases/471265861/assets?name=Photo-Studio-Setup-2.1.1-x64.exe' > asset.json
           jq '{name,size,digest}' asset.json
